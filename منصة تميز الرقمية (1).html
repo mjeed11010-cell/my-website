@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة تميز الرقمية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@600&display=swap">
+<style>
+:root{--bg:#f6f7f3;--surface:#fff;--ink:#1a2b2a;--muted:#5b6b69;--line:#dde3dc;--brand:#0e5a4a;--on-brand:#fff;--gold:#9a6f12;--gold-bg:#f6ecd2;--soft:#e8efe9;--d0:#0e5a4a;--d1:#3b6fa6;--d2:#8a5a9e;--d3:#b4572a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a19;--surface:#172523;--ink:#e8efec;--muted:#9bb0ab;--line:#2a3d3a;--brand:#4fb89d;--on-brand:#0b1a17;--gold:#e0b45a;--gold-bg:#3a2f14;--soft:#1c2e2b;--d0:#4fb89d;--d1:#7fb0e0;--d2:#c49ad6;--d3:#e49a70}}
+:root[data-theme="dark"]{--bg:#101a19;--surface:#172523;--ink:#e8efec;--muted:#9bb0ab;--line:#2a3d3a;--brand:#4fb89d;--on-brand:#0b1a17;--gold:#e0b45a;--gold-bg:#3a2f14;--soft:#1c2e2b;--d0:#4fb89d;--d1:#7fb0e0;--d2:#c49ad6;--d3:#e49a70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:var(--brand);color:var(--on-brand);padding:44px 20px 34px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:clamp(34px,7vw,58px);margin:0 0 6px;line-height:1.2}
+header p{margin:0;max-width:600px;opacity:.92;font-size:17px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px;z-index:5}
+.bar .wrap{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 13px}
+button:hover{border-color:var(--brand)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.lbl{color:var(--muted);font-size:14px;margin-inline-end:4px}
+main{padding:22px 20px 60px}
+.count{color:var(--muted);margin:0 0 14px}
+.std{margin:26px 0 10px;font-size:19px;display:flex;gap:10px;align-items:baseline}
+.std small{color:var(--muted);font-weight:400;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-inline-start:4px solid var(--c)}
+.item[data-d="0"]{--c:var(--d0)}.item[data-d="1"]{--c:var(--d1)}.item[data-d="2"]{--c:var(--d2)}.item[data-d="3"]{--c:var(--d3)}
+.code{font-weight:600;color:var(--c);font-size:15px;direction:ltr;unicode-bidi:isolate;align-self:flex-start}
+.item p{margin:0;font-size:16.5px;flex:1}
+.tag{font-size:13px;border-radius:6px;padding:1px 9px;align-self:flex-start;background:var(--soft);color:var(--muted)}
+.tag.d{background:var(--brand);color:var(--on-brand)}
+.tag.s{background:var(--gold-bg);color:var(--gold)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:8px;font-size:15px}summary{cursor:pointer;color:var(--brand);font-weight:600}summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}details ul{margin:8px 0 0;padding-inline-start:20px}details li{margin-bottom:3px}
+[hidden]{display:none!important}
+textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:520px;width:92%}dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.mini{font-size:13px;padding:2px 10px}
+.ev{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;display:flex;flex-direction:column;gap:4px}
+.ev p{margin:0;font-size:15px;color:var(--muted)}
+.file{color:var(--brand);font-weight:600;word-break:break-all}
+.acts{display:flex;gap:6px}
+.sug{margin-top:10px;font-size:14px}
+.add{margin-top:6px}
+.fl{font-size:14px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.school{font-size:20px;font-weight:600;margin-bottom:4px;opacity:.95}
+.logo{height:92px;width:auto}
+#xm{font-size:14px;color:var(--muted)}
+header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{.bar,footer,.acts,.add,.mini{display:none!important}.item{break-inside:avoid}}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:14px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<header><div class="wrap hd"><div>
+<div class="school">مدرسة صلاح الدين الابتدائية</div>
+<h1>منصة تميز الرقمية</h1>
+<p>مؤشرات التقويم والاعتماد المدرسي الاثنان والخمسون في مكان واحد، مع بيان ارتباط كل مؤشر بالتوجيه الطلابي.</p></div><img class="logo" alt="شعار وزارة التعليم" src="data:image/png;base64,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">
+</div></header>
+
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="ابحث في المؤشرات أو برقم المؤشر" aria-label="بحث">
+<div class="row"><span class="lbl">المجال</span><span class="row" id="doms"></span></div>
+<div class="row"><span class="lbl">الارتباط بالتوجيه الطلابي</span><span class="row" id="rels"></span></div>
+<div class="row" id="evrow" hidden><span class="lbl" id="evn">شواهدي</span><span class="row" id="evs"></span></div>
+<div class="row" id="xrow"><span class="lbl">تحميل العمل</span>
+<button data-x="xlsx">Excel</button><button data-x="doc">Word</button><button data-x="pdf">PDF / طباعة</button><button data-x="csv">CSV</button><button data-x="json">JSON</button><button data-x="html">HTML</button><span id="xm" role="status"></span></div>
+</div></div>
+
+<main><div class="wrap">
+<p class="count" id="count"></p>
+<div id="out"></div>
+</div></main>
+<footer>المصدر: الدليل الاسترشادي لتحقيق مؤشرات التقويم والاعتماد المدرسي في مجال التوجيه الطلابي لعام 1448هـ، الإدارة العامة للتعليم بمحافظة جدة.</footer>
+
+<dialog id="dlg"><div style="display:flex;flex-direction:column;gap:10px">
+<h2 id="dh" style="margin:0;font-size:19px">إضافة شاهد</h2>
+<label>عنوان الشاهد<input id="dt"></label>
+<label>ملاحظات<textarea id="dn" rows="3"></textarea></label>
+<label>رابط (اختياري)<input id="dl" dir="ltr" placeholder="https://"></label>
+<div id="dfl"></div>
+<label>إرفاق ملفات<input id="df" type="file" multiple></label>
+<p class="hint">الأنواع المدعومة: صور وPDF وفيديو ونصوص وCSV، وحجم الملف حتى 20 ميغابايت. لملفات Word وExcel وPowerPoint حوّلها إلى PDF أولًا.</p>
+<p id="dm" class="hint" role="status"></p>
+<div class="row"><button class="primary" id="ds">حفظ</button><button id="dc">إلغاء</button></div>
+</div></dialog>
+<script>
+(function(){
+var DOMS=["الإدارة المدرسية","التعليم والتعلم","نواتج التعلم","البيئة المدرسية"];
+var STD={"11":"التخطيط","12":"قيادة العملية التعليمية","13":"المجتمع المدرسي","14":"التطوير المؤسسي","15":"حقوق المتعلم وحمايته","21":"بناء خبرات التعلم","22":"تقويم التعلم","31":"التحصيل التعليمي","32":"التطور الشخصي والصحي والاجتماعي","41":"المبنى المدرسي","42":"الأمن والسلامة"};
+var RELS=[["","الكل"],["d","ارتباط مباشر"],["s","مساند"],["n","غير مرتبط"]];
+var RT={d:"ارتباط مباشر",s:"مساند",n:"غير مرتبط"};
+var I=[
+["1-1-1-1","تضع المدرسة خطة تشغيلية شاملة وفق أهداف تطويرية محددة.","n"],
+["1-1-1-2","تتابع المدرسة تنفيذ خطتها التشغيلية، وتطورها بما يضمن تحقيق أهدافها.","n"],
+["1-2-1-1","تعزز المدرسة القيم الإسلامية، والهوية الوطنية.","d"],
+["1-2-1-2","تطبق المدرسة قيم مهنة التعليم وأخلاقياتها، وتتابع الالتزام بها.","s"],
+["1-2-1-3","تطبق المدرسة إجراءات محددة لدعم الانضباط المدرسي، وتتابع الالتزام بها.","d"],
+["1-2-1-4","تنفذ المدرسة برامج وأنشطة تربوية داعمة للسلوك الإيجابي لدى المتعلمين، ومنهم ذوو الإعاقة والموهوبون، وتتابعها.","d"],
+["1-2-1-5","تنفذ المدرسة برامج وأنشطة إثرائية لتطوير مواهب المتعلمين، وتهيئتهم للمستقبل، وتتابعها.","s"],
+["1-3-1-1","تعزز المدرسة بناء العلاقات الإيجابية والتعاون في المجتمع المدرسي.","n"],
+["1-3-1-2","تعزز المدرسة مشاركة الأسرة في تعلم أبنائهم، والتحضير لمستقبلهم.","d"],
+["1-3-1-3","تعزز المدرسة الشراكة المجتمعية لدعم التعلم والتأثير الإيجابي في المجتمع.","s"],
+["1-4-1-1","توفر المدرسة كادرًا تعليميًا مكتملًا ومؤهلًا بما يتسق مع المهام الموكلة له.","n"],
+["1-4-1-2","توفر المدرسة كادرًا إداريًا مكتملًا ومؤهلًا بما يتسق مع المهام الموكلة له.","n"],
+["1-4-1-3","تطور المدرسة الملاءة والاستدامة المالية.","n"],
+["1-4-1-4","تدعم المدرسة منسوبيها للحصول على الرخصة المهنية، وتتابعها.","n"],
+["1-4-1-5","تدعم المدرسة التطوير المهني لمنسوبيها وفقًا لنتائج التقويم وتحليل احتياجاتهم.","n"],
+["1-4-1-6","تطبق المدرسة التقويم الذاتي المبني على المعايير المعتمدة من الهيئة بشكل مستمر.","n"],
+["1-4-1-7","تنفذ المدرسة خطة التحسين بناءً على نتائج التقويم المدرسي، وتتابعها.","n"],
+["1-5-1-1","تلتزم المدرسة بالمحافظة على حقوق المتعلمين، وحمايتهم.","d"],
+["1-5-1-2","توفر المدرسة مناخًا آمنًا للتعلم والنمو نفسيًا واجتماعيًا.","d"],
+["2-1-1-1","توفر المدرسة فرصًا متكافئة للتعلم تلبي احتياجات المتعلمين، ومنهم ذوو الإعاقة والموهوبون.","n"],
+["2-1-1-2","تدعم المدرسة تنفيذ المناهج بما يحقق نواتج التعلم المستهدفة.","n"],
+["2-1-1-3","تنوع المدرسة في استراتيجيات التعليم والتعلم؛ لتلبية احتياجات المتعلمين، ودعم تعلمهم.","n"],
+["2-1-1-4","تفعل المدرسة التقنية الرقمية؛ لدعم تعلم المتعلمين وتلبية احتياجاتهم.","n"],
+["2-1-1-5","تنفذ المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين.","n"],
+["2-1-1-6","تنمي المدرسة المهارات القرائية والعددية الأساسية لدى المتعلمين.","n"],
+["2-1-1-7","تنمي المدرسة مهارات التفكير والبحث والابتكار لدى المتعلمين.","n"],
+["2-1-1-8","تنمي المدرسة المهارات العاطفية والاجتماعية لدى المتعلمين.","d"],
+["2-1-1-9","تعزز المدرسة دافعية المتعلمين للتعلم والاستمتاع به.","s"],
+["2-2-1-1","تطبق المدرسة أساليب وأدوات تقويم متنوعة؛ للكشف عن مستويات أداء المتعلمين المختلفة.","n"],
+["2-2-1-2","تطبق المدرسة أساليب وأدوات متنوعة؛ لتقويم نواتج التعلم المستهدفة في مناهج التعليم.","n"],
+["2-2-1-3","تحلل المدرسة نتائج التقويم، وتوظفها في تحسين عمليات التعليم والتعلم والتقويم.","n"],
+["2-2-1-4","تقدم المدرسة التغذية الراجعة للمتعلمين وأولياء أمورهم، وتتابع تقدمهم بشكل مستمر.","s"],
+["3-1-1-1","يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقًا للاختبارات الوطنية.","n"],
+["3-1-1-2","يحقق المتعلمون نتائج مرتفعة في مجال الرياضيات وفقًا للاختبارات الوطنية.","n"],
+["3-1-1-3","يحقق المتعلمون نتائج مرتفعة في مجال العلوم وفقًا للاختبارات الوطنية.","n"],
+["3-1-1-4","يحقق المتعلمون تقدمًا في مجال القراءة قياسًا على مستوى أداء المدرسة السابق في الاختبارات الوطنية.","n"],
+["3-1-1-5","يحقق المتعلمون تقدمًا في مجال الرياضيات قياسًا على مستوى أداء المدرسة السابق في الاختبارات الوطنية.","n"],
+["3-1-1-6","يحقق المتعلمون تقدمًا في مجال العلوم قياسًا على مستوى أداء المدرسة السابق في الاختبارات الوطنية.","n"],
+["3-2-1-1","يظهر المتعلمون اعتزازًا بالقيم والهوية الوطنية.","d"],
+["3-2-1-2","يظهر المتعلمون اتجاهات إيجابية نحو ذواتهم والآخرين.","d"],
+["3-2-1-3","يظهر المتعلمون التزامًا بالممارسات الصحية السليمة.","n"],
+["3-2-1-4","يشارك المتعلمون في الأنشطة المجتمعية والأعمال التطوعية.","s"],
+["3-2-1-5","يلتزم المتعلمون بقواعد السلوك والانضباط المدرسي.","d"],
+["3-2-1-6","يظهر المتعلمون الاستقلالية والقدرة على التعلم الذاتي.","n"],
+["3-2-1-7","يظهر المتعلمون اعتزازًا بثقافتهم واحترامًا للتنوع الثقافي في المجتمع.","s"],
+["4-1-1-1","توفر المدرسة مبنى تعليميًا يستوفي المواصفات والاشتراطات المعتمدة من حيث النوع والخدمات المساندة.","n"],
+["4-1-1-2","تنظيم مبنى المدرسة ملائم لعدد المتعلمين وخصائص المرحلة العمرية، ومنهم ذوو الإعاقة.","n"],
+["4-1-1-3","تتوافر فصول ومعامل ملائمة للعملية التعليمية تلبي احتياجات المتعلمين، ومنهم ذوو الإعاقة.","n"],
+["4-1-1-4","تلبي المرافق والتجهيزات والخدمات المساندة احتياجات المتعلمين، ومنهم ذوو الإعاقة.","n"],
+["4-2-1-1","تتوافر في مبنى المدرسة ومرافقها جميع متطلبات الأمن والسلامة.","n"],
+["4-2-1-2","تتابع المدرسة صيانة المبنى، وجميع مرافقه وتجهيزاته بشكل دوري.","n"],
+["4-2-1-3","تتابع المدرسة نظافة المبنى المدرسي، وجميع مرافقه بشكل مستمر.","n"]
+];
+var EV={
+"1-2-1-1":"الخطة التشغيلية|خطة التوجيه الطلابي|تقارير التنفيذ|نماذج من الممارسات اليومية والأنشطة|نماذج من الفعاليات|برامج ومنشورات ولقاءات|تكريم القدوات وممارسات إيجابية|تقارير متابعة وقياس الأثر|تحليل النتائج",
+"1-2-1-2":"الخطة التشغيلية|تقارير التنفيذ|توثيق الالتزام|توثيق الممارسات الإيجابية|توثيق الإجراءات النظامية",
+"1-2-1-3":"خطة الانضباط|برامج ومنشورات ولقاءات|قرار تشكيل اللجنة|السجلات الإدارية|تقارير التنفيذ|سجل قواعد السلوك والمواظبة|سجل الانضباط المدرسي|استدعاءات وخطابات شكر وتكريم|تقارير المتابعة وخطط التحسين",
+"1-2-1-4":"الخطة التشغيلية|خطة التوجيه الطلابي|تقارير التنفيذ|توثيق الممارسات اليومية والأنشطة|تقارير متابعة|سجل قواعد السلوك والمواظبة|استبانات وتقارير تحليلية|خطط التحسين",
+"1-2-1-5":"الخطة التشغيلية|خطة الأنشطة الإثرائية|بيانات الحصر|تقارير التنفيذ|برامج ومنشورات ولقاءات|تكريم المشاركين|توثيق الممارسات",
+"1-3-1-2":"الخطة التشغيلية|برامج ومنشورات ولقاءات واستدعاءات|لقاءات أولياء الأمور|خطط علاجية|ورش عمل|دعوات أولياء الأمور وخطة الأنشطة والفعاليات|تقرير التنفيذ|توثيق المشاركة ورصدها في نظام نور|استبانة قياس الرضا عن الشراكة مع المدرسة",
+"1-3-1-3":"الخطة التشغيلية|خطة الشراكة المجتمعية|سجلات الشراكة المجتمعية|تقارير التنفيذ|نماذج الاجتماعات وسجلات الحضور|استبانات وتقارير التحسين|سجل متابعة الشراكات وتقاريرها|منشورات",
+"1-5-1-1":"الخطة التشغيلية|برامج ومنشورات ولقاءات|الالتزام بالإجراءات النظامية|عدد الشكاوى وعدد الطلبة غير المتكيفين|الدعم المقدم من المدرسة والبرامج العلاجية|المجلس الطلابي|تقرير التنفيذ|دراسة الحالة والجلسات الإرشادية",
+"1-5-1-2":"الخطة التشغيلية|برامج ومنشورات ولقاءات|تقارير التنفيذ|سجلات الموجه الطلابي|دراسة الحالة والجلسات الإرشادية|الالتزام بالإجراءات النظامية لحالات الحماية|توفر معايير البيئة الصفية الآمنة|ورش عمل ولقاءات|الإعلان عن القنوات الرسمية السرية|استبانة قياس الرضا عن البيئة المدرسية|تحليل النتائج",
+"2-1-1-8":"الخطة التشغيلية|تقارير التنفيذ|نماذج التفعيل|جلسات فردية وتوجيه جمعي ودراسة حالة|برامج ومنشورات ولقاءات|استبانات|تحليل نتائج الاستبانات",
+"2-1-1-9":"الخطة التشغيلية وخطة التوجيه الطلابي|الزيارات الصفية وتقارير المتابعة|خطة الدرس ونتائج الزيارات الصفية|تقارير التنفيذ|دراسة حالة وجلسات إرشادية وخطط متابعة|تقارير تحليلية|سجلات التكريم والشهادات والصور|المجلس الطلابي والاجتماعات",
+"2-2-1-4":"خطط التعلم الأسبوعية|خطة التوجيه الطلابي|سجلات المتابعة وتقارير كشف درجات الطالب|أدلة إرشادية ومحاضر اللقاءات|سجل الجلسات الإرشادية وخطط التحسين الفردية|سجلات التواصل ورسائل المنصات الرسمية|استبانات وتقارير تحليلية",
+"3-2-1-1":"استبانة وتحليل النتائج|السلوك المتميز المرصود|المشكلات السلوكية المرصودة|توثيق نظافة وسلامة مرافق المدرسة|أداء النشيد الوطني واحترام العلم|استخدام اللغة العربية الفصحى|توثيق مشاركات الطلبة ومشاريع ومعرض|نظافة البيئة المدرسية وسجلات التطوع|إرشاد الأقران وعدد الشكاوى المرتبطة بالعنصرية|عدد الشكاوى المرتبطة بالمشكلات الرقمية|عدد البلاغات والشكاوى",
+"3-2-1-2":"استبانة|تحليل النتائج|مشاركات الطلبة|المشكلات السلوكية المرصودة",
+"3-2-1-4":"الخطة التشغيلية|خطة الأنشطة التطوعية|تقارير التنفيذ|استبانات الميول وقوائم الطلبة المشاركين|سجل المشاركات|التكريم|سجل السلوك المتميز",
+"3-2-1-5":"سجل رصد الحضور والغياب والتأخر الصباحي|سجل رصد المشكلات السلوكية|استبانة|سجل رصد السلوك المتميز|تحليل إحصائيات المشكلات السلوكية والسلوك المتميز",
+"3-2-1-7":"الخطة التشغيلية وخطة التوجيه الطلابي|تقارير التنفيذ|سجلات الرصد وخطط التدخل وتقارير المتابعة|سجل الجلسات الإرشادية وخطط تعديل السلوك|مشروعات الطلبة والمعارض والصور|منشورات واجتماعات ومحاضر اللقاءات|استبانات وتقارير تحليلية"};
+function evOld(c){var e=EV[c];if(!e)return"";var a=e.split("|");return'<details><summary>الشواهد المقترحة ('+a.length+')</summary><ul>'+a.map(function(s){return'<li>'+s+'</li>';}).join("")+'</ul></details>';}
+var MY={},OPEN={},evf="",db=null,assets=null,canEdit=false,cur=null;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function safe(u){return /^https:\/\//i.test(u)?u:"";}
+function row(e){
+var l=safe(e.link||""),h='<div class="ev"><strong>'+esc(e.title)+'</strong>';
+if(e.note)h+='<p>'+esc(e.note)+'</p>';
+if(l)h+='<a class="file" href="'+esc(l)+'" target="_blank" rel="noopener">الرابط</a>';
+(e.files||[]).forEach(function(f){h+='<a class="file" href="/_blob/'+esc(f.id)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a>';});
+if(canEdit)h+='<div class="acts"><button class="mini" data-a="edit" data-c="'+esc(e.code)+'" data-id="'+esc(e.id)+'">تعديل</button><button class="mini" data-a="del" data-id="'+esc(e.id)+'">حذف</button></div>';
+return h+'</div>';}
+function ev(c){
+var sug=EV[c]?EV[c].split("|"):[],mine=MY[c]||[];
+if(!sug.length&&!mine.length&&!canEdit)return"";
+var h='<details data-c="'+c+'"'+(OPEN[c]?' open':'')+'><summary>الشواهد'+(mine.length?' — لدي '+mine.length:'')+'</summary>'+mine.map(row).join("");
+if(canEdit)h+='<button class="add" data-a="new" data-c="'+c+'">+ إضافة شاهد</button>';
+if(sug.length)h+='<div class="sug"><b>شواهد مقترحة من الدليل</b><ul>'+sug.map(function(s,i){return'<li>'+esc(s)+(canEdit?' <button class="mini" data-a="adopt" data-c="'+c+'" data-i="'+i+'">اعتمد</button>':'')+'</li>';}).join("")+'</ul></div>';
+return h+'</details>';}
+function renderFiles(){$("dfl").innerHTML=cur.files.map(function(f,i){return'<div class="fl">'+esc(f.name)+' <button class="mini" data-r="'+i+'">إزالة</button></div>';}).join("");}
+function openDlg(c,e){cur={code:c,id:e?e.id:null,files:e?(e.files||[]).slice():[]};
+$("dh").textContent=e?"تعديل شاهد":"إضافة شاهد";$("dt").value=e?e.title:"";$("dn").value=e?(e.note||""):"";$("dl").value=e?(e.link||""):"";$("df").value="";$("dm").textContent="";renderFiles();$("dlg").showModal();}
+async function save(){
+var t=$("dt").value.trim(),m=$("dm"),b=$("ds"),l=$("dl").value.trim();
+if(!t){m.textContent="اكتب عنوان الشاهد أولًا.";return;}
+if(l&&!safe(l)){m.textContent="الرابط لازم يبدأ بـ https://";return;}
+b.disabled=true;m.textContent="جاري الحفظ…";
+try{
+var files=cur.files.slice(),fl=$("df").files,map={md:"text/markdown",csv:"text/csv",txt:"text/plain",json:"application/json"};
+for(var i=0;i<fl.length;i++){
+if(!assets)throw new Error("رفع الملفات غير متاح لك في هذه الصفحة");
+var f=fl[i],ext=(f.name.split(".").pop()||"").toLowerCase(),r=await assets.upload(f,map[ext]?{type:map[ext]}:undefined);
+files.push({id:r.id,name:f.name});}
+var d={code:cur.code,title:t,note:$("dn").value.trim(),link:l,files:files,ts:Date.now()};
+if(cur.id)await db.collection("evidence").doc(cur.id).set(d);else await db.collection("evidence").add(d);
+OPEN[cur.code]=true;$("dlg").close();
+}catch(e){m.textContent="تعذر الحفظ"+(e&&e.message?": "+e.message:"")+". الأنواع المدعومة: صور وPDF وفيديو ونصوص وCSV.";}
+b.disabled=false;}
+(async function(){
+if(!window.claude||!claude.use)return;
+try{var u=await claude.use("user");if(u){canEdit=!!(await u.canEdit())||(await u.can("data.write"))===true;}}catch(e){}
+try{assets=await claude.use("assets");}catch(e){}
+try{db=await claude.use("db");}catch(e){}
+if(!db)return;
+canEdit=canEdit&&!!db;$("evrow").hidden=false;
+db.collection("evidence").onSnapshot(function(s){
+MY={};s.docs.forEach(function(d){var v=Object.assign({},d.data());v.id=d.id;(MY[v.code]=MY[v.code]||[]).push(v);});
+var n=0;for(var k in MY){MY[k].sort(function(a,b){return(a.ts||0)-(b.ts||0);});n++;}
+$("evn").textContent="شواهدي ("+n+" من 52 مؤشرًا)";render();},function(){});
+})();
+var SCHOOL="مدرسة صلاح الدين الابتدائية",DL=null;
+(async function(){try{if(window.claude&&claude.use)DL=await claude.use("downloads");}catch(e){}})();
+function data(){return I.map(function(x){var c=x[0],d=+c[0]-1;return{c:c,dom:DOMS[d],std:STD[c.slice(0,1)+c.slice(2,3)],txt:x[1],rel:RT[x[2]],mine:MY[c]||[],sug:EV[c]?EV[c].split("|"):[]};});}
+function own(e){return e.title+(e.note?" — "+e.note:"")+(e.link?" — "+e.link:"")+((e.files||[]).length?" (ملفات: "+e.files.map(function(f){return f.name;}).join("، ")+")":"");}
+function report(D){
+var h='<h1>'+esc(SCHOOL)+'</h1><h2>منصة تميز الرقمية — مؤشرات التقويم والاعتماد المدرسي</h2>',last="";
+D.forEach(function(r){
+if(r.std!==last){if(last)h+='</table>';h+='<h3>'+esc(r.dom)+' — '+esc(r.std)+'</h3><table><tr><th>الرقم</th><th>المؤشر</th><th>الارتباط</th><th>الشواهد</th></tr>';last=r.std;}
+h+='<tr><td>'+r.c+'</td><td>'+esc(r.txt)+'</td><td>'+r.rel+'</td><td>'+r.mine.map(function(e){return esc(own(e));}).join('<br>')+(r.sug.length?'<p><i>مقترحة: '+esc(r.sug.join("، "))+'</i></p>':'')+'</td></tr>';});
+return'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>منصة تميز</title><style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl}table{border-collapse:collapse;width:100%;margin-bottom:18px}th{background:#e8efe9}td,th{border:1px solid #999;padding:6px;text-align:right;vertical-align:top}</style></head><body dir="rtl">'+h+'</table></body></html>';}
+function rowsA(D){var A=[["الرقم","المجال","المعيار","المؤشر","الارتباط بالتوجيه الطلابي","عدد شواهدي","شواهدي","الشواهد المقترحة من الدليل"]];D.forEach(function(r){A.push([r.c,r.dom,r.std,r.txt,r.rel,r.mine.length,r.mine.map(own).join("\n"),r.sug.join("\n")]);});return A;}
+$("xrow").addEventListener("click",async function(e){
+var b=e.target.closest("button[data-x]");if(!b)return;var x=b.dataset.x,m=$("xm");m.textContent="";
+try{
+if(x==="pdf"){var ds=[].slice.call(document.querySelectorAll("details")),was=ds.map(function(d){return d.open;});ds.forEach(function(d){d.open=true;});window.print();ds.forEach(function(d,i){d.open=was[i];});m.textContent="إذا ما ظهرت نافذة الطباعة اطلب من Claude يجهز لك ملف PDF.";return;}
+if(!DL){m.textContent="التحميل غير متاح في هذا العرض.";return;}
+var D=data(),base="tamayoz_salah_aldeen_school",f,d;
+if(x==="xlsx"){if(!window.XLSX){m.textContent="تعذر تحميل مكتبة Excel، جرّب CSV.";return;}
+var B=[["الرقم","المؤشر","عنوان الشاهد","ملاحظات","الرابط","الملفات"]];D.forEach(function(r){r.mine.forEach(function(w){B.push([r.c,r.txt,w.title,w.note||"",w.link||"",(w.files||[]).map(function(q){return q.name;}).join("، ")]);});});
+var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rowsA(D)),"المؤشرات");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(B),"شواهدي");
+f=base+".xlsx";d=XLSX.write(wb,{bookType:"xlsx",type:"array"});}
+else if(x==="doc"){f=base+".doc";d=new Blob([report(D)],{type:"application/msword"});}
+else if(x==="html"){f=base+".html";d=new Blob([report(D)],{type:"text/html"});}
+else if(x==="csv"){f=base+".csv";d="\uFEFF"+rowsA(D).map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");}
+else{f=base+".json";d=JSON.stringify({school:SCHOOL,indicators:D},null,2);}
+await DL.save({filename:f,data:d});m.textContent="تم تجهيز الملف.";
+}catch(err){m.textContent="لم يكتمل التحميل"+(err&&err.message?": "+err.message:"")+".";}
+});
+var dom=-1,rel="",q=document.getElementById("q"),out=document.getElementById("out"),count=document.getElementById("count");
+function chips(){
+var h='<button aria-pressed="'+(dom===-1)+'" data-k="d" data-v="-1">الكل (52)</button>';
+DOMS.forEach(function(n,i){var c=I.filter(function(x){return +x[0][0]-1===i;}).length;h+='<button aria-pressed="'+(dom===i)+'" data-k="d" data-v="'+i+'">'+n+' ('+c+')</button>';});
+document.getElementById("doms").innerHTML=h;
+var E=[["","الكل"],["y","لديها شواهد"],["n","بدون شواهد"]];document.getElementById("evs").innerHTML=E.map(function(r){return'<button aria-pressed="'+(evf===r[0])+'" data-k="e" data-v="'+r[0]+'">'+r[1]+'</button>';}).join("");
+document.getElementById("rels").innerHTML=RELS.map(function(r){return'<button aria-pressed="'+(rel===r[0])+'" data-k="r" data-v="'+r[0]+'">'+r[1]+'</button>';}).join("");}
+function render(){
+var t=q.value.trim(),n=0,html="",last="";
+I.forEach(function(x){
+var c=x[0],d=+c[0]-1;
+if(dom!==-1&&d!==dom)return;
+if(rel&&x[2]!==rel)return;
+if(evf==="y"&&!(MY[c]&&MY[c].length))return;
+if(evf==="n"&&MY[c]&&MY[c].length)return;
+if(t&&(x[1]+" "+c+" "+(EV[c]||"")).indexOf(t)<0)return;
+n++;
+var s=c.slice(0,1)+c.slice(2,3);
+if(s!==last){if(last)html+='</div>';html+='<h2 class="std">'+STD[s]+'<small>'+DOMS[d]+'</small></h2><div class="grid">';last=s;}
+html+='<article class="item" data-d="'+d+'"><span class="code">'+c+'</span><p>'+x[1]+'</p><span class="tag '+(x[2]==="n"?"":x[2])+'">'+RT[x[2]]+'</span>'+ev(c)+'</article>';
+});
+if(last)html+='</div>';
+out.innerHTML=html||'<div class="empty">لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».</div>';
+count.textContent="يعرض "+n+" من 52 مؤشرًا";}
+document.querySelector(".bar").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k==="d")dom=+b.dataset.v;else if(b.dataset.k==="e")evf=b.dataset.v;else rel=b.dataset.v;chips();render();});
+q.addEventListener("input",render);
+out.addEventListener("toggle",function(e){var d=e.target;if(d.tagName==="DETAILS")OPEN[d.dataset.c]=d.open;},true);
+out.addEventListener("click",function(e){
+var b=e.target.closest("button[data-a]");if(!b||!db)return;
+var a=b.dataset.a,c=b.dataset.c,none=function(){};
+if(a==="new")openDlg(c,null);
+else if(a==="edit"){var m=(MY[c]||[]).filter(function(x){return x.id===b.dataset.id;})[0];if(m)openDlg(c,m);}
+else if(a==="adopt"){OPEN[c]=true;db.collection("evidence").add({code:c,title:EV[c].split("|")[+b.dataset.i],note:"",link:"",files:[],ts:Date.now()}).catch(none);}
+else if(a==="del"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="تأكيد الحذف";setTimeout(function(){b.dataset.sure="";b.textContent="حذف";},3000);}else db.collection("evidence").doc(b.dataset.id).delete().catch(none);}
+});
+$("ds").addEventListener("click",save);
+$("dc").addEventListener("click",function(){$("dlg").close();});
+$("dfl").addEventListener("click",function(e){var b=e.target.closest("button[data-r]");if(!b)return;cur.files.splice(+b.dataset.r,1);renderFiles();});
+chips();render();
+})();
+</script>
+</body>
+</html>
